@@ -5,7 +5,7 @@ INCDIR := include
 BIN := trva
 
 CXX := clang++
-CXXFLAGS := -std=c++17 -pedantic -Weverything -Og -g
+CXXFLAGS := -std=c++17 -pedantic -Weverything -Wno-c++98-compat -Og -g
 LDFLAGS  :=
 MDFLAGS  := -MMD -MP
 CPPFLAGS := -I$(INCDIR)
@@ -33,7 +33,7 @@ $(BINDIR):
 $(BINDIR)/$(BIN): $(objects) | $(BINDIR)
 	$(CXX) $(CXXFLAGS) $(LDFLAGS) $^ -o $@
 
-$(objects): $(OBJDIR)/%.o : $(SRCDIR)/%.c | $(OBJDIR)
+$(objects): $(OBJDIR)/%.o : $(SRCDIR)/%.cpp | $(OBJDIR)
 	$(CXX) $(CXXFLAGS) $(CPPFLAGS) $(MDFLAGS) -c $< -o $@
 
 -include $(OBJDIR)/*.d
