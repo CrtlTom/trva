@@ -1,0 +1,65 @@
+\doxysection{Label\+Table Class Reference}
+\hypertarget{classLabelTable}{}\label{classLabelTable}\index{LabelTable@{LabelTable}}
+
+
+{\ttfamily \+\#include $<$label\+\_\+table.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+std::\+optional$<$ int $>$ \doxymbox{\hyperlink{classLabelTable_a926a40f0737bc18b191b604f6d311e63}{lookup}} (const std::\+string \&label) const
+\item 
+bool \doxymbox{\hyperlink{classLabelTable_aedbba2dcd1408da89e7e2b6c0991e7b6}{insert}} (std::\+string \&\&label, int position)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Maps a label name to it\textquotesingle{}s position, ie, the order of the instruction it leads to starting from 0. Supports dynamic insertions and lookup in amortised constant time. A key/\+value pair can never be changed or removed after it has been inserted. 
+
+\label{doc-func-members}
+\Hypertarget{classLabelTable_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classLabelTable_aedbba2dcd1408da89e7e2b6c0991e7b6}\index{LabelTable@{LabelTable}!insert@{insert}}
+\index{insert@{insert}!LabelTable@{LabelTable}}
+\doxysubsubsection{\texorpdfstring{insert()}{insert()}}
+{\footnotesize\ttfamily \label{classLabelTable_aedbba2dcd1408da89e7e2b6c0991e7b6} 
+bool Label\+Table::\+insert (\begin{DoxyParamCaption}\item[{std::\+string \&\&}]{label}{, }\item[{int}]{position}{}\end{DoxyParamCaption})}
+
+Inserts a new {\ttfamily label} mapped to {\ttfamily position} in the table.
+
+Typical usage:\+ 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{if}\ (!labeltable.insert(\textcolor{stringliteral}{"{}l0"{}},\ 12))}
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{//\ error\ logic}}
+
+\end{DoxyCode}
+
+
+\begin{DoxyReturn}{Returns}
+true on successful insertion, nothing happens on failure. 
+\end{DoxyReturn}
+\Hypertarget{classLabelTable_a926a40f0737bc18b191b604f6d311e63}\index{LabelTable@{LabelTable}!lookup@{lookup}}
+\index{lookup@{lookup}!LabelTable@{LabelTable}}
+\doxysubsubsection{\texorpdfstring{lookup()}{lookup()}}
+{\footnotesize\ttfamily \label{classLabelTable_a926a40f0737bc18b191b604f6d311e63} 
+std::\+optional$<$ int $>$ Label\+Table::\+lookup (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{label}{}\end{DoxyParamCaption}) const}
+
+Looks up the position associated with {\ttfamily label}.
+
+Typical usage:\+ 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{auto}\ res\{labeltable.lookup(\textcolor{stringliteral}{"{}label"{}});}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ position\{res.value\_or(0)\};}
+
+\end{DoxyCode}
+
+
+\begin{DoxyReturn}{Returns}
+the wrapped position if the label is valid, std::\+nullopt otherwise 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+include/\+\doxymbox{\hyperlink{label__table_8hpp}{label\+\_\+table.\+hpp}}\item 
+src/\+\doxymbox{\hyperlink{label__table_8cpp}{label\+\_\+table.\+cpp}}\end{DoxyCompactItemize}
