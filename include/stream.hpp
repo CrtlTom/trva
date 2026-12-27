@@ -1,9 +1,11 @@
 /// \file
-/// This file contains the Stream class template
+/// This file contains the Stream class template and associated specialisations.
 
 #ifndef STREAM_HPP
 #define STREAM_HPP
 
+#include "instruction.hpp"
+#include <cstdint>
 #include <optional>
 #include <queue>
 
@@ -11,10 +13,10 @@
 /// than std::queue.
 template <class T> class Stream {
   private:
-    std::queue<T> container;
+    std::queue<T> _container;
 
   public:
-    Stream(std::initializer_list<T> l) : container(l) {}
+    Stream(std::initializer_list<T> l) : _container(l) {}
 
     /// \brief pushes an element to the queue of the stream.
     void push(T &&val);
@@ -33,17 +35,29 @@ template <class T> class Stream {
     std::optional<T> pop();
 };
 
-// Implementation
+///=================
+/// Specialisations
+///=================
 
-template <class T> void Stream<T>::push(T &&val) { container.push(val); }
+/// Acts as a queue of 16bit instruction parcels as defined by the RISC-V spec.
+/// Note an instruction may, and usually does, span over multiple parcels.
+using ParcelStream = Stream<uint16_t>;
+
+using InstructionStream = Stream<Instruction>;
+
+///================
+/// Implementation
+///================
+
+template <class T> void Stream<T>::push(T &&val) { _container.push(val); }
 
 template <class T> std::optional<T> Stream<T>::pop() {
-    const auto val{container.front()};
+    const auto val{_container.front()};
 
-    if (val == container.end())
+    if (val == _container.end())
         return std::nullopt;
 
-    container.pop();
+    _container.pop();
     return std::make_optional(val);
 }
 
