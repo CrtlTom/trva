@@ -37,12 +37,12 @@ class Isa {
 
 class RV32I : public Isa {
   private:
-    static const std::unordered_map<std::string, uint32_t> mnemonic_table;
+    static const std::unordered_map<std::string, uint32_t> _mnemonic_table;
 };
 
 class RV32M : public RV32I {
   private:
-    static const std::unordered_map<std::string, uint32_t> mnemonic_table;
+    static const std::unordered_map<std::string, uint32_t> _mnemonic_table;
 };
 
 #endif

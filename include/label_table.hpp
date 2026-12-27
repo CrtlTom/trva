@@ -13,11 +13,11 @@
 /// A key/value pair can never be changed or removed after it has been inserted.
 class LabelTable {
   private:
-    std::unordered_map<std::string, int> container;
+    std::unordered_map<std::string, int> _container;
 
   public:
     LabelTable(std::initializer_list<std::pair<const std::string, int>> list)
-        : container(list) {}
+        : _container(list) {}
 
     /// Looks up the position associated with \p label.
     ///
