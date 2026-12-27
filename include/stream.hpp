@@ -14,6 +14,8 @@ template <class T> class Stream {
     std::queue<T> container;
 
   public:
+    Stream(std::initializer_list<T> l) : container(l) {}
+
     /// \brief pushes an element to the queue of the stream.
     void push(T &&val);
 

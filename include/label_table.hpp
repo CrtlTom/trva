@@ -16,6 +16,9 @@ class LabelTable {
     std::unordered_map<std::string, int> container;
 
   public:
+    LabelTable(std::initializer_list<std::pair<const std::string, int>> list)
+        : container(list) {}
+
     /// Looks up the position associated with \p label.
     ///
     /// Typical usage:
