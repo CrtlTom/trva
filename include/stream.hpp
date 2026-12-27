@@ -33,7 +33,7 @@ template <class T> class Stream {
 
 // Implementation
 
-template <class T> void Stream<T>::push(T &&parcel) { container.push(parcel); }
+template <class T> void Stream<T>::push(T &&val) { container.push(val); }
 
 template <class T> std::optional<T> Stream<T>::pop() {
     const auto val{container.front()};
@@ -44,4 +44,5 @@ template <class T> std::optional<T> Stream<T>::pop() {
     container.pop();
     return std::make_optional(val);
 }
+
 #endif
