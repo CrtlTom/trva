@@ -6,14 +6,16 @@ BIN := trva
 
 CXX := clang++
 CXXFLAGS := -std=c++17 -pedantic -Og -g
-EXTRACXXFLAGS := -Weverything -Wno-c++98-compat -Wno-c++98-compat-pedantic -Wno-padded -Wno-exit-time-destructors -Wno-global-constructors
+EXTRACXXFLAGS := -Weverything -Wno-c++98-compat -Wno-c++98-compat-pedantic \
+		 -Wno-padded -Wno-exit-time-destructors -Wno-global-constructors \
+		 -Wno-nrvo -Wno-covered-switch-default
 LDFLAGS  :=
 MDFLAGS  := -MMD -MP
 CPPFLAGS := -I$(INCDIR)
 
 # user commands
 .PHONY: all clean distclean
-all: $(BINDIR)/$(BIN) $(BINDIR)/test
+all: $(BINDIR)/$(BIN)
 
 clean:
 	rm -f $(OBJDIR)/*.o
