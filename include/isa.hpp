@@ -11,14 +11,13 @@
 
 #include <cstdint>
 #include <memory>
-#include <string>
 
 class Format;
 
-/// Aggregates features and attributes of a RISC-V ISA profile.
+/// Aggregates features and attributes of a RISC-V ISA.
 /// This class is tasked with identifying instructions, their ISA-specific
 /// instruction format, checking their compliance with the spec and providing
-/// extra metadata on the ISA profile.
+/// extra metadata on the ISA.
 class Isa {
   public:
     /// \brief Instruction alignement in bits
@@ -27,24 +26,59 @@ class Isa {
     virtual uint8_t ILEN() const = 0;
     /// \brief Register size in bits
     virtual uint8_t XLEN() const = 0;
-    /// \brief Standard profile string
-    virtual std::string PROFILE_STRING() const = 0;
 
-    /// emiting warnings or causing errors as needed if the instruction
-    /// is either invalid of malformed.
-    virtual std::unique_ptr<Format> validate_instruction(Instruction instr) const = 0;
+    /// Validates an instruction for this ISA and constructs the corresponding
+    /// instruction format, emiting warnings or causing errors as needed if the
+    /// instruction is either invalid of malformed.
+    ///
+    /// Typical usage:
+    /// \code
+    ///     auto format{isa.validate_instruction(instr)};
+    ///     if (format)
+    ///         // normal logic
+    ///     else
+    ///         // the instruction is invalid
+    /// \endcode
+    ///
+    /// \returns a pointer to an instance of the polymorphic Format class encoding the
+    /// instruction if it is valid, a nullptr otherwise.
+    virtual std::unique_ptr<Format>
+    validate_instruction(const Instruction &instr) const = 0;
 
-    virtual ~Isa() = 0;
+    virtual ~Isa();
 };
 
+///===============
+/// Child classes
+///===============
+
+/// Represents the RV32I base ISA.
 class RV32I : public Isa {
   private:
     static const MnemonicTable _mnemonic_table;
+
+  protected:
+    std::unique_ptr<Format>
+    entry_to_format(const FormatType &type, const Primer &primer,
+                    const Instruction &instr) const;
+
+  public:
+    uint8_t IALIGN() const override;
+    uint8_t ILEN() const override;
+    uint8_t XLEN() const override;
+
+    std::unique_ptr<Format>
+    validate_instruction(const Instruction &instr) const override;
 };
 
+/// Represents the RV32M extension.
 class RV32M : public RV32I {
   private:
     static const MnemonicTable _mnemonic_table;
+
+  public:
+    std::unique_ptr<Format>
+    validate_instruction(const Instruction &instr) const override;
 };
 
 #endif
