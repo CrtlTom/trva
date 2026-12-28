@@ -11,14 +11,20 @@
 /// Each register is only 32bits, as no RISC-V ISA requires greater values.
 /// The sign of the registers is irrelevant.
 class Instruction {
-  public:
-    uint32_t r1{};
-    uint32_t r2{};
-    uint32_t r3{};
-    std::string mnemonic{};
+  private:
+    uint32_t _r1{};
+    uint32_t _r2{};
+    uint32_t _r3{};
+    std::string _mnemonic{};
 
-    Instruction(uint32_t reg1, uint32_t reg2, uint32_t reg3, std::string name)
-        : r1{reg1}, r2{reg2}, r3{reg3}, mnemonic{name} {}
+  public:
+    Instruction(uint32_t r1, uint32_t r2, uint32_t r3, std::string mnemonic)
+        : _r1{r1}, _r2{r2}, _r3{r3}, _mnemonic{mnemonic} {}
+
+    uint32_t r1() const { return _r1; }
+    uint32_t r2() const { return _r2; }
+    uint32_t r3() const { return _r3; }
+    std::string mnemonic() const { return _mnemonic; }
 };
 
 #endif
