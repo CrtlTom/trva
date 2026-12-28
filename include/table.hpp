@@ -31,7 +31,7 @@ template <class K, class T> class Table {
     ///     int value{res.value_or(0)};
     /// \endcode
     ///
-    /// \returns the wrapped value if the key is valid, std::nullopt otherwise
+    /// \returns the wrapped value if the key is valid, std::nullopt otherwise.
     std::optional<T> lookup(K &&key) const;
 
     /// Inserts a new \p key mapped to \p value in the table.
