@@ -5,7 +5,10 @@
 #ifndef ISA_HPP
 #define ISA_HPP
 
+#include "format.hpp"
 #include "instruction.hpp"
+#include "primer.hpp"
+
 #include <cstdint>
 #include <memory>
 #include <string>
@@ -35,14 +38,18 @@ class Isa {
     virtual ~Isa() = 0;
 };
 
+using MnemonicTable = std::unordered_map<std::string, std::pair<FormatType, Primer>>;
+
 class RV32I : public Isa {
+  protected:
+    // TODO: validation functions
   private:
-    static const std::unordered_map<std::string, uint32_t> _mnemonic_table;
+    static const MnemonicTable _mnemonic_table;
 };
 
 class RV32M : public RV32I {
   private:
-    static const std::unordered_map<std::string, uint32_t> _mnemonic_table;
+    static const MnemonicTable _mnemonic_table;
 };
 
 #endif

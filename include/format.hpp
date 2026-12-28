@@ -24,6 +24,10 @@ class Format {
 enum FormatType {
     R,
     I,
+    /// I-type specialisation for shift instructions
+    Ishift,
+    /// I-type specialisation for SYSTEM instructions, ie ECALL and EBREAK
+    Isys,
     S,
     B,
     U,
@@ -52,6 +56,28 @@ class Itype : public Format {
 
   public:
     Itype(Instruction instr, Primer primer);
+    operator ParcelStream() const override;
+};
+
+/// \brief I-type, 4 bytes
+/// I-type specialisation for shift instructions
+class ItypeShift : public Format {
+  private:
+    uint32_t encoding{};
+
+  public:
+    ItypeShift(Instruction instr, Primer primer);
+    operator ParcelStream() const override;
+};
+
+/// \brief I-type, 4 bytes
+/// I-type specialisation for SYSTEM instructions, ie ECALL and EBREAK
+class ItypeSys : public Format {
+  private:
+    uint32_t encoding{};
+
+  public:
+    ItypeSys(Instruction instr, Primer primer);
     operator ParcelStream() const override;
 };
 
