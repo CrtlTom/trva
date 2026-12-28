@@ -40,6 +40,7 @@ class LabelTable {
     ///
     /// \returns true on successful insertion, nothing happens on failure.
     bool insert(std::string &&label, int position);
+    bool insert(const std::string &label, int position);
 };
 
 #endif
