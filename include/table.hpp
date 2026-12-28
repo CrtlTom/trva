@@ -46,8 +46,7 @@ template <class K, class T> class Table {
     /// \endcode
     ///
     /// \returns true on successful insertion, false otherwise.
-    bool insert(K &&key, T value);
-    bool insert(const K &key, T value);
+    bool insert(K &&key, T &&val);
 };
 
 ///=================
@@ -70,13 +69,8 @@ template <class K, class T> std::optional<T> Table<K, T>::lookup(K &&key) const 
     return val == _container.end() ? std::nullopt : std::make_optional(val->second);
 }
 
-/// constructs an element in-place with the moved key
-template <class K, class T> bool Table<K, T>::insert(K &&key, T value) {
-    return _container.try_emplace(key, value).second;
-}
-/// copies the key to the table
-template <class K, class T> bool Table<K, T>::insert(const K &key, T value) {
-    return _container.insert(std::make_pair(key, value)).second;
+template <class K, class T> bool Table<K, T>::insert(K &&key, T &&val) {
+    return _container.try_emplace(key, val).second;
 }
 
 #endif
