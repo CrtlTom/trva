@@ -7,12 +7,11 @@
 
 #include "format.hpp"
 #include "instruction.hpp"
-#include "primer.hpp"
+#include "table.hpp"
 
 #include <cstdint>
 #include <memory>
 #include <string>
-#include <unordered_map>
 
 class Format;
 
@@ -38,11 +37,7 @@ class Isa {
     virtual ~Isa() = 0;
 };
 
-using MnemonicTable = std::unordered_map<std::string, std::pair<FormatType, Primer>>;
-
 class RV32I : public Isa {
-  protected:
-    // TODO: validation functions
   private:
     static const MnemonicTable _mnemonic_table;
 };

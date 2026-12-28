@@ -4,7 +4,7 @@
 #ifndef LEXER_HPP
 #define LEXER_HPP
 
-#include "label_table.hpp"
+#include "table.hpp"
 #include "stream.hpp"
 #include <istream>
 #include <utility>
