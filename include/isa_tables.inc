@@ -13,7 +13,6 @@ const MnemonicTable RV32I::_mnemonic_table{
     ENTRY("auipc",  U, 0x17),
 
     ENTRY("jal",    J, 0x6f),
-
     ENTRY("jalr",   I, 0x67, 0x0),
 
     ENTRY("beq",    B, 0x63, 0x0),
@@ -59,6 +58,19 @@ const MnemonicTable RV32I::_mnemonic_table{
 
     ENTRY("ecall",  Isys, 0x73, 0x0, 0x0, 0x00),
     ENTRY("ebreak", Isys, 0x73, 0x0, 0x0, 0x01),
+    // clang-format on
+};
+
+const MnemonicTable RV32M::_mnemonic_table{
+    // clang-format off
+    ENTRY("mul",    R, 0x33, 0x0, 0x0),
+    ENTRY("mulh",   R, 0x33, 0x0, 0x1),
+    ENTRY("mulhsu", R, 0x33, 0x0, 0x2),
+    ENTRY("mulhu",  R, 0x33, 0x0, 0x3),
+    ENTRY("div",    R, 0x33, 0x0, 0x4),
+    ENTRY("divu",   R, 0x33, 0x0, 0x5),
+    ENTRY("rem",    R, 0x33, 0x0, 0x6),
+    ENTRY("remu",   R, 0x33, 0x0, 0x7),
     // clang-format on
 };
 
