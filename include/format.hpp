@@ -16,18 +16,14 @@ class Format {
   public:
     virtual operator ParcelStream() const = 0;
 
-    virtual ~Format() = 0;
+    virtual ~Format();
 };
 
-/// Used to identify the format associated with an instruction
+/// Used by the Isas to identify the format associated with an instruction
 /// or it's mnemonic.
 enum FormatType {
     R,
     I,
-    /// I-type specialisation for shift instructions
-    Ishift,
-    /// I-type specialisation for SYSTEM instructions, ie ECALL and EBREAK
-    Isys,
     S,
     B,
     U,
@@ -37,88 +33,30 @@ enum FormatType {
 ///===============
 /// Child classes
 ///===============
-/// all of these are nearly identical
 
-/// \brief R-type, 4 bytes
-class Rtype : public Format {
-  private:
-    uint32_t encoding{};
+/// 32bit long instruction formats
+class Format32 : public Format {
+  protected:
+    uint32_t _encoding{};
 
   public:
-    Rtype(Instruction instr, Primer primer);
     operator ParcelStream() const override;
 };
 
-/// \brief I-type, 4 bytes
-class Itype : public Format {
-  private:
-    uint32_t encoding{};
+// all of these are identical, but still need to be declared and explicitly override,
+// so we use a macro to avoid repition.
 
-  public:
-    Itype(Instruction instr, Primer primer);
-    operator ParcelStream() const override;
-};
+#define FORMAT32CHILD(NAME)                                                              \
+    class NAME : public Format32 {                                                       \
+      public:                                                                            \
+        NAME(const Instruction &instr, const Primer &primer);                            \
+    };
 
-/// \brief I-type, 4 bytes
-/// I-type specialisation for shift instructions
-class ItypeShift : public Format {
-  private:
-    uint32_t encoding{};
-
-  public:
-    ItypeShift(Instruction instr, Primer primer);
-    operator ParcelStream() const override;
-};
-
-/// \brief I-type, 4 bytes
-/// I-type specialisation for SYSTEM instructions, ie ECALL and EBREAK
-class ItypeSys : public Format {
-  private:
-    uint32_t encoding{};
-
-  public:
-    ItypeSys(Instruction instr, Primer primer);
-    operator ParcelStream() const override;
-};
-
-/// \brief S-type, 4 bytes
-class Stype : public Format {
-  private:
-    uint32_t encoding{};
-
-  public:
-    Stype(Instruction instr, Primer primer);
-    operator ParcelStream() const override;
-};
-
-/// \brief B-type, 4 bytes
-class Btype : public Format {
-  private:
-    uint32_t encoding{};
-
-  public:
-    Btype(Instruction instr, Primer primer);
-    operator ParcelStream() const override;
-};
-
-/// \brief U-type, 4 bytes
-class Utype : public Format {
-  private:
-    uint32_t encoding{};
-
-  public:
-    Utype(Instruction instr, Primer primer);
-    operator ParcelStream() const override;
-};
-
-/// \brief J-type, 4 bytes
-class Jtype : public Format {
-  private:
-    uint32_t encoding{};
-
-  public:
-    Jtype(Instruction instr, Primer primer);
-    operator ParcelStream() const override;
-};
+FORMAT32CHILD(Rtype);
+FORMAT32CHILD(Itype);
+FORMAT32CHILD(Stype);
+FORMAT32CHILD(Btype);
+FORMAT32CHILD(Utype);
+FORMAT32CHILD(Jtype);
 
 #endif

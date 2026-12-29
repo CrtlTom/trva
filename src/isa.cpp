@@ -25,10 +25,6 @@ RV32I::entry_to_format(const FormatType &type, const Primer &primer,
         return std::make_unique<Rtype>(instr, primer);
     case I:
         return std::make_unique<Itype>(instr, primer);
-    case Ishift:
-        return std::make_unique<ItypeShift>(instr, primer);
-    case Isys:
-        return std::make_unique<ItypeSys>(instr, primer);
     case S:
         return std::make_unique<Stype>(instr, primer);
     case B:

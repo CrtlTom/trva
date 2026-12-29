@@ -25,6 +25,9 @@ class Instruction {
     uint32_t r2() const { return _r2; }
     uint32_t r3() const { return _r3; }
     std::string mnemonic() const { return _mnemonic; }
+
+    void warn(std::string msg) const;
+    void error(std::string msg) const;
 };
 
 #endif
