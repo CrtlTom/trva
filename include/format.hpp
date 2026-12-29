@@ -50,6 +50,7 @@ class Format32 : public Format {
     class NAME : public Format32 {                                                       \
       public:                                                                            \
         NAME(const IrInstruction &instr, const Primer &primer);                          \
+        ~NAME() override;                                                                \
     };
 
 FORMAT32CHILD(Rtype);

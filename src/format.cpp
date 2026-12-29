@@ -6,6 +6,12 @@
 // The destructor is defined here so that the abstract class's
 // vtable will only be emitted in this translation unit.
 Format::~Format() = default;
+Rtype::~Rtype() = default;
+Itype::~Itype() = default;
+Stype::~Stype() = default;
+Btype::~Btype() = default;
+Utype::~Utype() = default;
+Jtype::~Jtype() = default;
 
 ///==========
 /// Format32
@@ -26,6 +32,8 @@ Format32::operator ParcelStream() const {
 
 // FIXME: more repition than I'd like here
 // very straightforward code though.
+//
+// This is the nasty looking bit manipulations that assemblers require
 
 Rtype::Rtype(const IrInstruction &instr, const Primer &primer) {
     // these need to be casted as we'll be shifting them over 32 bits,
