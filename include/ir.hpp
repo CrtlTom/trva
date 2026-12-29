@@ -24,7 +24,7 @@ class IrInstruction {
     uint32_t r1() const { return _r1; }
     uint32_t r2() const { return _r2; }
     uint32_t r3() const { return _r3; }
-    std::string mnemonic() const { return _mnemonic; }
+    const std::string& mnemonic() const [[clang::lifetimebound]] { return _mnemonic; }
 
     void warn(std::string msg) const;
     void error(std::string msg) const;
