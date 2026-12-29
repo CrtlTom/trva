@@ -9,11 +9,11 @@
 #include <istream>
 #include <utility>
 
-/// Responsible for reading the input assembly, emitting an abstract
+/// Responsible for reading the input assembly, emitting an intermediate
 /// representation of instructions and generating the label table.
 class Lexer {
   public:
-    std::pair<InstructionStream, LabelTable> lex(std::istream input) const;
+    std::pair<IrStream, LabelTable> lex(std::istream input) const;
 };
 
 #endif

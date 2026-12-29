@@ -4,7 +4,7 @@
 #ifndef STREAM_HPP
 #define STREAM_HPP
 
-#include "instruction.hpp"
+#include "ir.hpp"
 #include <cstdint>
 #include <optional>
 #include <queue>
@@ -43,7 +43,7 @@ template <class T> class Stream {
 /// Note an instruction may, and usually does, span over multiple parcels.
 using ParcelStream = Stream<uint16_t>;
 
-using InstructionStream = Stream<Instruction>;
+using IrStream = Stream<IrInstruction>;
 
 ///================
 /// Implementation

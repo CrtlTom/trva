@@ -6,7 +6,7 @@
 #define ISA_HPP
 
 #include "format.hpp"
-#include "instruction.hpp"
+#include "ir.hpp"
 #include "table.hpp"
 
 #include <cstdint>
@@ -43,7 +43,7 @@ class Isa {
     /// \returns a pointer to an instance of the polymorphic Format class encoding the
     /// instruction if it is valid, a nullptr otherwise.
     virtual std::unique_ptr<Format>
-    validate_instruction(const Instruction &instr) const = 0;
+    validate_instruction(const IrInstruction &instr) const = 0;
 
     virtual ~Isa();
 };
@@ -60,7 +60,7 @@ class RV32I : public Isa {
   protected:
     std::unique_ptr<Format>
     entry_to_format(const FormatType &type, const Primer &primer,
-                    const Instruction &instr) const;
+                    const IrInstruction &instr) const;
 
   public:
     uint8_t IALIGN() const override;
@@ -68,7 +68,7 @@ class RV32I : public Isa {
     uint8_t XLEN() const override;
 
     std::unique_ptr<Format>
-    validate_instruction(const Instruction &instr) const override;
+    validate_instruction(const IrInstruction &instr) const override;
 };
 
 /// Represents the RV32M extension.
@@ -78,7 +78,7 @@ class RV32M : public RV32I {
 
   public:
     std::unique_ptr<Format>
-    validate_instruction(const Instruction &instr) const override;
+    validate_instruction(const IrInstruction &instr) const override;
 };
 
 #endif

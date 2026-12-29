@@ -19,7 +19,7 @@ uint8_t RV32I::XLEN() const { return 32; }
 
 std::unique_ptr<Format>
 RV32I::entry_to_format(const FormatType &type, const Primer &primer,
-                       const Instruction &instr) const {
+                       const IrInstruction &instr) const {
     switch (type) {
     case R:
         return std::make_unique<Rtype>(instr, primer);
@@ -39,7 +39,7 @@ RV32I::entry_to_format(const FormatType &type, const Primer &primer,
 }
 
 std::unique_ptr<Format>
-RV32I::validate_instruction(const Instruction &instr) const {
+RV32I::validate_instruction(const IrInstruction &instr) const {
     const auto val{_mnemonic_table.lookup(instr.mnemonic())};
     return val ? entry_to_format(val->first, val->second, instr) : nullptr;
 }
@@ -49,7 +49,7 @@ RV32I::validate_instruction(const Instruction &instr) const {
 ///======================
 
 std::unique_ptr<Format>
-RV32M::validate_instruction(const Instruction &instr) const {
+RV32M::validate_instruction(const IrInstruction &instr) const {
     // check if this instruction belongs to the parent
     auto parent_lookup{RV32I::validate_instruction(instr)};
     if (parent_lookup)

@@ -7,7 +7,7 @@
 #include <cstdint>
 
 /// Necessary information to identify an instruction in any given format,
-/// intended to be combined with the information in the Instruction class
+/// intended to be combined with the information in the IrInstruction class
 /// to encode an instruction.
 class Primer {
   private:

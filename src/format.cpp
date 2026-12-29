@@ -27,7 +27,7 @@ Format32::operator ParcelStream() const {
 // FIXME: more repition than I'd like here
 // very straightforward code though.
 
-Rtype::Rtype(const Instruction &instr, const Primer &primer) {
+Rtype::Rtype(const IrInstruction &instr, const Primer &primer) {
     // these need to be casted as we'll be shifting them over 32 bits,
     // using auto + static_cast is just a style preference.
     const auto opcode{static_cast<uint32_t>(primer.opcode())};
@@ -55,7 +55,7 @@ Rtype::Rtype(const Instruction &instr, const Primer &primer) {
     _encoding = opcode | rd << 7 | funct3 << 12 | rs1 << 15 | rs2 << 20 | funct7 << 25;
 }
 
-Itype::Itype(const Instruction &instr, const Primer &primer) {
+Itype::Itype(const IrInstruction &instr, const Primer &primer) {
     const auto opcode{static_cast<uint32_t>(primer.opcode())};
     const auto funct3{static_cast<uint32_t>(primer.funct3())};
 
@@ -78,7 +78,7 @@ Itype::Itype(const Instruction &instr, const Primer &primer) {
     _encoding = opcode | rd << 7 | funct3 << 12 | rs1 << 15 | imm << 20;
 }
 
-Stype::Stype(const Instruction &instr, const Primer &primer) {
+Stype::Stype(const IrInstruction &instr, const Primer &primer) {
     const auto opcode{static_cast<uint32_t>(primer.opcode())};
     const auto funct3{static_cast<uint32_t>(primer.funct3())};
 
@@ -103,7 +103,7 @@ Stype::Stype(const Instruction &instr, const Primer &primer) {
                 (imm & 0xfe0) << 20;
 }
 
-Btype::Btype(const Instruction &instr, const Primer &primer) {
+Btype::Btype(const IrInstruction &instr, const Primer &primer) {
     const auto opcode{static_cast<uint32_t>(primer.opcode())};
     const auto funct3{static_cast<uint32_t>(primer.funct3())};
 
@@ -128,7 +128,7 @@ Btype::Btype(const Instruction &instr, const Primer &primer) {
                 rs1 << 15 | rs2 << 20 | (imm & 0x7e0) << 20 | (imm & 0x1000) << 19;
 }
 
-Utype::Utype(const Instruction &instr, const Primer &primer) {
+Utype::Utype(const IrInstruction &instr, const Primer &primer) {
     const auto opcode{static_cast<uint32_t>(primer.opcode())};
 
     if (OVERFLOWS(opcode, 7))
@@ -145,7 +145,7 @@ Utype::Utype(const Instruction &instr, const Primer &primer) {
     _encoding = opcode | rd << 7 | (imm & 0xfffff000);
 }
 
-Jtype::Jtype(const Instruction &instr, const Primer &primer) {
+Jtype::Jtype(const IrInstruction &instr, const Primer &primer) {
     const auto opcode{static_cast<uint32_t>(primer.opcode())};
 
     if (OVERFLOWS(opcode, 7))

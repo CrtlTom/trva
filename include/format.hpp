@@ -5,7 +5,7 @@
 #ifndef FORMAT_HPP
 #define FORMAT_HPP
 
-#include "instruction.hpp"
+#include "ir.hpp"
 #include "primer.hpp"
 #include "stream.hpp"
 
@@ -49,7 +49,7 @@ class Format32 : public Format {
 #define FORMAT32CHILD(NAME)                                                              \
     class NAME : public Format32 {                                                       \
       public:                                                                            \
-        NAME(const Instruction &instr, const Primer &primer);                            \
+        NAME(const IrInstruction &instr, const Primer &primer);                          \
     };
 
 FORMAT32CHILD(Rtype);
