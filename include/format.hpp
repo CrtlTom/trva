@@ -21,7 +21,7 @@ class Format {
 
 /// Used by the Isas to identify the format associated with an instruction
 /// or it's mnemonic.
-enum FormatType {
+enum class FormatType {
     R,
     I,
     S,

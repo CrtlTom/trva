@@ -71,7 +71,7 @@ class RV32I : public Isa {
     validate_instruction(const IrInstruction &instr) const override;
 };
 
-/// Represents the RV32M extension.
+/// Represents the RV32M extension to RV32I.
 class RV32M : public RV32I {
   private:
     static const MnemonicTable _mnemonic_table;
