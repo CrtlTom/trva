@@ -9,14 +9,17 @@
 
 #include <optional>
 #include <string>
-#include <unordered_map>
+#include <map>
 
 /// Acts as a safe map with different semantics.
-/// Supports dynamic insertions and lookup in amortised constant time.
+/// Supports dynamic insertions and lookup in amortised logarithmic time.
 /// A (key,value) pair can never be changed or removed after it has been inserted.
 template <class K, class T> class Table {
   private:
-    std::unordered_map<K, T> _container;
+    /// The original plan was to use an unordered_map for O(1) operations,
+    /// however c++17 was apparently designed to blow it's own head off at the mere
+    /// sight of a const unordered_map. Maybe the whole language is just a practical joke.
+    std::map<K, T> _container;
 
   public:
     Table(std::initializer_list<std::pair<K, T>> list) : _container(list) {}
@@ -55,10 +58,10 @@ template <class K, class T> class Table {
 
 /// Maps a label name to it's position, ie, the order of the instruction it leads to
 /// starting from 0.
-using LabelTable = Table<std::string, int>;
+using LabelTable = Table<const std::string, int>;
 
 /// Maps a mnemonic to the format type and requisite primer to be identified by the ISA.
-using MnemonicTable = Table<std::string, std::pair<FormatType, Primer>>;
+using MnemonicTable = Table<const std::string, std::pair<FormatType, Primer>>;
 
 ///================
 /// Implementation
