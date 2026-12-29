@@ -35,7 +35,8 @@ Format32::operator ParcelStream() const {
 //
 // This is the nasty looking bit manipulations that assemblers require
 
-Rtype::Rtype(const IrInstruction &instr, const Primer &primer) {
+Rtype::Rtype(const IrInstruction &instr, const Primer &primer,
+             DiagnosticsHandler &diagnostics) {
     // these need to be casted as we'll be shifting them over 32 bits,
     // using auto + static_cast is just a style preference.
     const auto opcode{static_cast<uint32_t>(primer.opcode())};
@@ -43,57 +44,59 @@ Rtype::Rtype(const IrInstruction &instr, const Primer &primer) {
     const auto funct7{static_cast<uint32_t>(primer.funct7())};
 
     if (OVERFLOWS(opcode, 7))
-        instr.error("mangled opcode longer than 7 bits");
+        diagnostics.error(instr, "mangled opcode longer than 7 bits");
     if (OVERFLOWS(funct3, 3))
-        instr.error("mangled funct3 longer than 3 bits");
+        diagnostics.error(instr, "mangled funct3 longer than 3 bits");
     if (OVERFLOWS(funct7, 7))
-        instr.error("mangled funct7 longer than 7 bits");
+        diagnostics.error(instr, "mangled funct7 longer than 7 bits");
 
     const auto rd{instr.r1()};
     const auto rs1{instr.r2()};
     const auto rs2{instr.r3()};
 
     if (OVERFLOWS(rd, 5))
-        instr.warn("rd truncated to fit in 5 bits");
+        diagnostics.warn(instr, "rd truncated to fit in 5 bits");
     if (OVERFLOWS(rs1, 5))
-        instr.warn("rs1 truncated to fit in 5 bits");
+        diagnostics.warn(instr, "rs1 truncated to fit in 5 bits");
     if (OVERFLOWS(rs2, 5))
-        instr.warn("rs2 truncated to fit in 5 bits");
+        diagnostics.warn(instr, "rs2 truncated to fit in 5 bits");
 
     _encoding = opcode | rd << 7 | funct3 << 12 | rs1 << 15 | rs2 << 20 | funct7 << 25;
 }
 
-Itype::Itype(const IrInstruction &instr, const Primer &primer) {
+Itype::Itype(const IrInstruction &instr, const Primer &primer,
+             DiagnosticsHandler &diagnostics) {
     const auto opcode{static_cast<uint32_t>(primer.opcode())};
     const auto funct3{static_cast<uint32_t>(primer.funct3())};
 
     if (OVERFLOWS(opcode, 7))
-        instr.error("mangled opcode longer than 7 bits");
+        diagnostics.error(instr, "mangled opcode longer than 7 bits");
     if (OVERFLOWS(funct3, 3))
-        instr.error("mangled funct3 longer than 3 bits");
+        diagnostics.error(instr, "mangled funct3 longer than 3 bits");
 
     const auto rd{instr.r1()};
     const auto rs1{instr.r2()};
     const auto imm{instr.r3()};
 
     if (OVERFLOWS(rd, 5))
-        instr.warn("rd truncated to fit in 5 bits");
+        diagnostics.warn(instr, "rd truncated to fit in 5 bits");
     if (OVERFLOWS(rs1, 5))
-        instr.warn("rs1 truncated to fit in 5 bits");
+        diagnostics.warn(instr, "rs1 truncated to fit in 5 bits");
     if (OVERFLOWS(imm, 12))
-        instr.warn("imm truncated to fit in 12 bits");
+        diagnostics.warn(instr, "imm truncated to fit in 12 bits");
 
     _encoding = opcode | rd << 7 | funct3 << 12 | rs1 << 15 | imm << 20;
 }
 
-Stype::Stype(const IrInstruction &instr, const Primer &primer) {
+Stype::Stype(const IrInstruction &instr, const Primer &primer,
+             DiagnosticsHandler &diagnostics) {
     const auto opcode{static_cast<uint32_t>(primer.opcode())};
     const auto funct3{static_cast<uint32_t>(primer.funct3())};
 
     if (OVERFLOWS(opcode, 7))
-        instr.error("mangled opcode longer than 7 bits");
+        diagnostics.error(instr, "mangled opcode longer than 7 bits");
     if (OVERFLOWS(funct3, 3))
-        instr.error("mangled funct3 longer than 3 bits");
+        diagnostics.error(instr, "mangled funct3 longer than 3 bits");
 
     // careful with rs1 and rs2 being flipped here.
     const auto rs2{instr.r1()};
@@ -101,24 +104,25 @@ Stype::Stype(const IrInstruction &instr, const Primer &primer) {
     const auto imm{instr.r3()};
 
     if (OVERFLOWS(rs1, 5))
-        instr.warn("rs1 truncated to fit in 5 bits");
+        diagnostics.warn(instr, "rs1 truncated to fit in 5 bits");
     if (OVERFLOWS(rs2, 5))
-        instr.warn("rs2 truncated to fit in 5 bits");
+        diagnostics.warn(instr, "rs2 truncated to fit in 5 bits");
     if (OVERFLOWS(imm, 12))
-        instr.warn("imm truncated to fit in 12 bits");
+        diagnostics.warn(instr, "imm truncated to fit in 12 bits");
 
     _encoding = opcode | (imm & 0x1f) << 7 | funct3 << 12 | rs1 << 15 | rs2 << 20 |
                 (imm & 0xfe0) << 20;
 }
 
-Btype::Btype(const IrInstruction &instr, const Primer &primer) {
+Btype::Btype(const IrInstruction &instr, const Primer &primer,
+             DiagnosticsHandler &diagnostics) {
     const auto opcode{static_cast<uint32_t>(primer.opcode())};
     const auto funct3{static_cast<uint32_t>(primer.funct3())};
 
     if (OVERFLOWS(opcode, 7))
-        instr.error("mangled opcode longer than 7 bits");
+        diagnostics.error(instr, "mangled opcode longer than 7 bits");
     if (OVERFLOWS(funct3, 3))
-        instr.error("mangled funct3 longer than 3 bits");
+        diagnostics.error(instr, "mangled funct3 longer than 3 bits");
 
     // careful with rs1 and rs2 being flipped here.
     const auto rs2{instr.r1()};
@@ -126,46 +130,48 @@ Btype::Btype(const IrInstruction &instr, const Primer &primer) {
     const auto imm{instr.r3()};
 
     if (OVERFLOWS(rs1, 5))
-        instr.warn("rs1 truncated to fit in 5 bits");
+        diagnostics.warn(instr, "rs1 truncated to fit in 5 bits");
     if (OVERFLOWS(rs2, 5))
-        instr.warn("rs2 truncated to fit in 5 bits");
+        diagnostics.warn(instr, "rs2 truncated to fit in 5 bits");
     if (OVERFLOWS(imm, 13) or imm & 0x1)
-        instr.warn("imm truncated to fit in bits 12:1");
+        diagnostics.warn(instr, "imm truncated to fit in bits 12:1");
 
     _encoding = opcode | (imm & 0x800) >> 4 | (imm & 0x1e) << 7 | funct3 << 12 |
                 rs1 << 15 | rs2 << 20 | (imm & 0x7e0) << 20 | (imm & 0x1000) << 19;
 }
 
-Utype::Utype(const IrInstruction &instr, const Primer &primer) {
+Utype::Utype(const IrInstruction &instr, const Primer &primer,
+             DiagnosticsHandler &diagnostics) {
     const auto opcode{static_cast<uint32_t>(primer.opcode())};
 
     if (OVERFLOWS(opcode, 7))
-        instr.error("mangled opcode longer than 7 bits");
+        diagnostics.error(instr, "mangled opcode longer than 7 bits");
 
     const auto rd{instr.r1()};
     const auto imm{instr.r2()};
 
     if (OVERFLOWS(rd, 5))
-        instr.warn("rd truncated to fit in 5 bits");
+        diagnostics.warn(instr, "rd truncated to fit in 5 bits");
     if (imm & 0xfff)
-        instr.warn("lower 12 bits of imm truncated");
+        diagnostics.warn(instr, "lower 12 bits of imm truncated");
 
     _encoding = opcode | rd << 7 | (imm & 0xfffff000);
 }
 
-Jtype::Jtype(const IrInstruction &instr, const Primer &primer) {
+Jtype::Jtype(const IrInstruction &instr, const Primer &primer,
+             DiagnosticsHandler &diagnostics) {
     const auto opcode{static_cast<uint32_t>(primer.opcode())};
 
     if (OVERFLOWS(opcode, 7))
-        instr.error("mangled opcode longer than 7 bits");
+        diagnostics.error(instr, "mangled opcode longer than 7 bits");
 
     const auto rd{instr.r1()};
     const auto imm{instr.r2()};
 
     if (OVERFLOWS(rd, 5))
-        instr.warn("rd truncated to fit in 5 bits");
+        diagnostics.warn(instr, "rd truncated to fit in 5 bits");
     if (OVERFLOWS(imm, 21) or imm & 0x1)
-        instr.warn("imm truncated to fit in bits 20:1");
+        diagnostics.warn(instr, "imm truncated to fit in bits 20:1");
 
     _encoding = opcode | rd << 7 | (imm & 0xff000) | (imm & 0x800) << 9 |
                 (imm & 0x7fe) << 20 | (imm & 0x10000) << 11;

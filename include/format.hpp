@@ -5,9 +5,12 @@
 #ifndef FORMAT_HPP
 #define FORMAT_HPP
 
+#include "diagnostic.hpp"
 #include "ir.hpp"
 #include "primer.hpp"
 #include "stream.hpp"
+
+#include <cstdint>
 
 /// Responsible for encoding an abstract instruction
 /// into it's binary representation, emitting warnings or errors as needed.
@@ -49,7 +52,8 @@ class Format32 : public Format {
 #define FORMAT32CHILD(NAME)                                                              \
     class NAME : public Format32 {                                                       \
       public:                                                                            \
-        NAME(const IrInstruction &instr, const Primer &primer);                          \
+        NAME(const IrInstruction &instr, const Primer &primer,                           \
+             DiagnosticsHandler &diagnostics);                                           \
         ~NAME() override;                                                                \
     };
 

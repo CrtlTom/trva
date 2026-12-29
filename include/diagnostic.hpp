@@ -7,7 +7,6 @@
 #include <cstdint>
 #include <iostream>
 #include <string>
-#include <tuple>
 
 /// Provides a generic API to store and access basic information
 /// necessary to emit diagnostics.
@@ -17,6 +16,7 @@ class DebugInfo {
     size_t _char_num{};
 
   public:
+    DebugInfo() {}
     DebugInfo(size_t line_number, size_t char_number)
         : _line_num{line_number}, _char_num{char_number} {}
 
@@ -32,7 +32,7 @@ class DebugInfo {
 class Debuggable {
   public:
     /// \returns The DebugInfo associated with this Debuggable object.
-    virtual const DebugInfo &info() const = 0;
+    virtual const DebugInfo &info() const [[clang::lifetimebound]] = 0;
 
     virtual ~Debuggable();
 };

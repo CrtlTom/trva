@@ -5,6 +5,7 @@
 #ifndef ISA_HPP
 #define ISA_HPP
 
+#include "diagnostic.hpp"
 #include "format.hpp"
 #include "ir.hpp"
 #include "table.hpp"
@@ -43,7 +44,8 @@ class Isa {
     /// \returns a pointer to an instance of the polymorphic Format class encoding the
     /// instruction if it is valid, a nullptr otherwise.
     virtual std::unique_ptr<Format>
-    validate_instruction(const IrInstruction &instr) const = 0;
+    validate_instruction(const IrInstruction &instr,
+                         DiagnosticsHandler &diagnostics) const = 0;
 
     virtual ~Isa();
 };
@@ -58,9 +60,9 @@ class RV32I : public Isa {
     static const MnemonicTable _mnemonic_table;
 
   protected:
-    std::unique_ptr<Format>
-    entry_to_format(const FormatType &type, const Primer &primer,
-                    const IrInstruction &instr) const;
+    std::unique_ptr<Format> entry_to_format(const FormatType &type, const Primer &primer,
+                                            const IrInstruction &instr,
+                                            DiagnosticsHandler &diagnostics) const;
 
   public:
     uint8_t IALIGN() const override;
@@ -68,7 +70,8 @@ class RV32I : public Isa {
     uint8_t XLEN() const override;
 
     std::unique_ptr<Format>
-    validate_instruction(const IrInstruction &instr) const override;
+    validate_instruction(const IrInstruction &instr,
+                         DiagnosticsHandler &diagnostics) const override;
 };
 
 /// Represents the RV32M extension to RV32I.
@@ -78,7 +81,8 @@ class RV32M : public RV32I {
 
   public:
     std::unique_ptr<Format>
-    validate_instruction(const IrInstruction &instr) const override;
+    validate_instruction(const IrInstruction &instr,
+                         DiagnosticsHandler &diagnostics) const override;
 };
 
 #endif
