@@ -16,8 +16,7 @@ class DebugInfo {
     size_t _char_num{};
 
   public:
-    DebugInfo() {}
-    DebugInfo(size_t line_number, size_t char_number)
+    DebugInfo(size_t line_number = 0, size_t char_number = 0)
         : _line_num{line_number}, _char_num{char_number} {}
 
     /// \brief the line number of the input referred to by the DebugInfo object.
@@ -67,6 +66,7 @@ class [[gsl::Pointer(std::ostream)]] DiagnosticsHandler {
     ///     handler.warn(object, "this is a warning message");
     /// \endcode
     void warn(const Debuggable &object, const std::string &message);
+    void warn(const DebugInfo &info, const std::string &message);
     /// Emits a \p message concerning \p object at log level Error.
     ///
     /// Typical usage:
@@ -74,6 +74,7 @@ class [[gsl::Pointer(std::ostream)]] DiagnosticsHandler {
     ///     handler.warn(object, "this is an error message");
     /// \endcode
     void error(const Debuggable &object, const std::string &message);
+    void error(const DebugInfo &info, const std::string &message);
     /// Emits a \p message concerning \p object at log level Info.
     ///
     /// Typical usage:
@@ -81,6 +82,7 @@ class [[gsl::Pointer(std::ostream)]] DiagnosticsHandler {
     ///     handler.warn(object, "this is an info message");
     /// \endcode
     void info(const Debuggable &object, const std::string &message);
+    void info(const DebugInfo &info, const std::string &message);
 };
 
 #endif
