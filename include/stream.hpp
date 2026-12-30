@@ -21,7 +21,7 @@ template <class T> class Stream {
     Stream(std::initializer_list<T> l) : _container(l) {}
 
     /// \brief pushes an element to the queue of the stream.
-    void push(T &&val);
+    void push(const T &val);
 
     /// Reads from the head of the stream and removes the element,
     /// with defined behavior if the stream is empty.
@@ -52,7 +52,7 @@ using TokenStream = Stream<Token>;
 /// Implementation
 ///================
 
-template <class T> void Stream<T>::push(T &&val) { _container.push(val); }
+template <class T> void Stream<T>::push(const T &val) { _container.push(val); }
 
 template <class T> std::optional<T> Stream<T>::pop() {
     const auto val{_container.front()};
