@@ -9,7 +9,7 @@
 
 // clang-format off
 const std::regex Lexer::integer_regex{
-    "(zero)|(ra)|(sp)|(gp)|(tp)|(fp)|([x,t,s,a][[:digit:]]{1,2})",
+    "x[[:digit:]]{1,2})", // only accepts x.. notation for now, simplified the parser.
     std::regex::extended
 };
 const std::regex Lexer::register_regex{

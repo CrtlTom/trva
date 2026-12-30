@@ -27,7 +27,7 @@ class Lexer {
     /// by tokenising the input whilst building the label table,
     /// emitting warnings or causing errors as needed.
     ///
-    /// \returns a valid TokenStream and LabelTable on success, std::nullopt otherwiser.
+    /// \returns a valid TokenStream and LabelTable on success, std::nullopt otherwise.
     std::optional<std::pair<TokenStream, LabelTable>>
     lex(std::istream &input, DiagnosticsHandler &diagnostics) const;
 };
