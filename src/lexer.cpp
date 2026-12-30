@@ -16,7 +16,7 @@ const std::regex Lexer::register_regex{
     "([+,-]?[[:digit:]]+)|(0[x,b,o][[:digit:],a-f]+)",
     std::regex::extended
 };
-const std::regex label_regex{
+const std::regex Lexer::label_regex{
     "[[:alnum:]]+",
     std::regex::extended
 };
