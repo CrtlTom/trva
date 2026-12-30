@@ -1,5 +1,5 @@
 /// \file
-/// This file contains the definition of the Lexer class
+/// This file contains the implementation of the Lexer class
 
 #include "lexer.hpp"
 #include "token.hpp"

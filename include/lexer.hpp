@@ -1,5 +1,5 @@
 /// \file
-/// This file contains the declaration of the Lexer class
+/// This file contains the Lexer class.
 
 #ifndef LEXER_HPP
 #define LEXER_HPP
@@ -23,6 +23,11 @@ class Lexer {
     static const std::regex label_line_regex;
 
   public:
+    /// Performs lexical analysis on a given \p input stream,
+    /// by tokenising the input whilst building the label table,
+    /// emitting warnings or causing errors as needed.
+    ///
+    /// \returns a valid TokenStream and LabelTable on success, std::nullopt otherwiser.
     std::optional<std::pair<TokenStream, LabelTable>>
     lex(std::istream &input, DiagnosticsHandler &diagnostics) const;
 };
