@@ -72,7 +72,7 @@ Lexer::lex(std::istream &input, DiagnosticsHandler &diagnostics) const {
 
         // read the three values
         for (auto i{0}; i < 3; ++i) {
-            bool read_failure{!(line >> lexem)};
+            const bool read_failure{!(line >> lexem)};
             TokenType type{};
             char_number += static_cast<size_t>(line.gcount());
 
