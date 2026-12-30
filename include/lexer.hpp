@@ -4,16 +4,27 @@
 #ifndef LEXER_HPP
 #define LEXER_HPP
 
-#include "table.hpp"
+#include "diagnostic.hpp"
 #include "stream.hpp"
+#include "table.hpp"
+
 #include <istream>
+#include <optional>
+#include <regex>
 #include <utility>
 
 /// Responsible for reading the input assembly, emitting an intermediate
 /// representation of instructions and generating the label table.
 class Lexer {
+  private:
+    static const std::regex integer_regex;
+    static const std::regex register_regex;
+    static const std::regex label_regex;
+    static const std::regex label_line_regex;
+
   public:
-    std::pair<IrStream, LabelTable> lex(std::istream input) const;
+    std::optional<std::pair<TokenStream, LabelTable>>
+    lex(std::istream &input, DiagnosticsHandler &diagnostics) const;
 };
 
 #endif

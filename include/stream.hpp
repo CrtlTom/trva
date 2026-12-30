@@ -5,6 +5,8 @@
 #define STREAM_HPP
 
 #include "ir.hpp"
+#include "token.hpp"
+
 #include <cstdint>
 #include <optional>
 #include <queue>
@@ -44,6 +46,7 @@ template <class T> class Stream {
 using ParcelStream = Stream<uint16_t>;
 
 using IrStream = Stream<IrInstruction>;
+using TokenStream = Stream<Token>;
 
 ///================
 /// Implementation

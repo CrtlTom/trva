@@ -61,7 +61,7 @@ template <class K, class T> class Table {
 
 /// Maps a label name to it's position, ie, the order of the instruction it leads to
 /// starting from 0.
-using LabelTable = Table<const std::string, const int>;
+using LabelTable = Table<const std::string, const size_t>;
 
 /// Maps a mnemonic to the format type and requisite primer to be identified by the ISA.
 using MnemonicTable = Table<const std::string, const std::pair<FormatType, Primer>>;
