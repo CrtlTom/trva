@@ -55,11 +55,10 @@ using TokenStream = Stream<Token>;
 template <class T> void Stream<T>::push(const T &val) { _container.push(val); }
 
 template <class T> std::optional<T> Stream<T>::pop() {
-    const auto val{_container.front()};
-
-    if (val == _container.end())
+    if (_container.empty())
         return std::nullopt;
 
+    const auto val{_container.front()};
     _container.pop();
     return std::make_optional(val);
 }
