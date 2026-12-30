@@ -22,8 +22,12 @@ class IrInstruction : public Debuggable {
 
   public:
     IrInstruction() {}
-    IrInstruction(uint32_t r1, uint32_t r2, uint32_t r3, std::string mnemonic)
-        : _r1{r1}, _r2{r2}, _r3{r3}, _mnemonic{mnemonic} {}
+    IrInstruction(uint32_t r1, uint32_t r2, uint32_t r3, const std::string &mnemonic,
+                  DebugInfo dbg_info = DebugInfo{})
+        : _r1{r1}, _r2{r2}, _r3{r3}, _mnemonic{mnemonic}, _info{dbg_info} {}
+    IrInstruction(uint32_t r1, uint32_t r2, uint32_t r3, std::string &&mnemonic,
+                  DebugInfo dbg_info = DebugInfo{})
+        : _r1{r1}, _r2{r2}, _r3{r3}, _mnemonic{mnemonic}, _info{dbg_info} {}
 
     uint32_t r1() const;
     uint32_t r2() const;
