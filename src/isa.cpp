@@ -9,9 +9,9 @@
 // vtable will only be emitted in this translation unit.
 Isa::~Isa() = default;
 
-///=======
-/// RV32I
-///=======
+//=======
+// RV32I
+//=======
 
 uint8_t RV32I::IALIGN() const { return 32; }
 uint8_t RV32I::ILEN() const { return 32; }
@@ -47,9 +47,9 @@ RV32I::validate_instruction(const IrInstruction &instr,
     return val ? entry_to_format(val->first, val->second, instr, diagnostics) : nullptr;
 }
 
-///=======
-/// RV32M
-///=======
+//=======
+// RV32M
+//=======
 
 std::unique_ptr<Format>
 RV32M::validate_instruction(const IrInstruction &instr,

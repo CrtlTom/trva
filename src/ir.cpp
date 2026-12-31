@@ -10,9 +10,9 @@ const std::string &IrInstruction::mnemonic() const [[clang::lifetimebound]] {
     return _mnemonic;
 }
 
-///===================
-/// Inherited methods
-///===================
+//===================
+// Inherited methods
+//===================
 
 const DebugInfo &IrInstruction::info() const [[clang::lifetimebound]] {
     return _info;

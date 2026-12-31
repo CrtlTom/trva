@@ -10,8 +10,8 @@ Token::~Token() = default;
 TokenType Token::type() const { return _type; }
 const std::string &Token::value() const [[clang::lifetimebound]] { return _value; }
 
-///===================
-/// Inherited methods
-///===================
+//===================
+// Inherited methods
+//===================
 
 const DebugInfo &Token::info() const [[clang::lifetimebound]] { return _info; }

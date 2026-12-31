@@ -55,9 +55,9 @@ template <class K, class T> class Table {
     bool insert(const K &key, const T &val);
 };
 
-///=================
-/// Specialisations
-///=================
+//=================
+// Specialisations
+//=================
 
 /// Maps a label name to it's position, ie, the order of the instruction it leads to
 /// starting from 0.
@@ -66,9 +66,9 @@ using LabelTable = Table<const std::string, const size_t>;
 /// Maps a mnemonic to the format type and requisite primer to be identified by the ISA.
 using MnemonicTable = Table<const std::string, const std::pair<FormatType, Primer>>;
 
-///================
-/// Implementation
-///================
+//================
+// Implementation
+//================
 
 template <class K, class T> std::optional<const T> Table<K, T>::lookup(const K &key) const {
     const auto val{_container.find(key)};

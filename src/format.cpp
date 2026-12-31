@@ -13,9 +13,9 @@ Btype::~Btype() = default;
 Utype::~Utype() = default;
 Jtype::~Jtype() = default;
 
-///==========
-/// Format32
-///==========
+//==========
+// Format32
+//==========
 
 Format32::operator ParcelStream() const {
     return ParcelStream{
@@ -24,9 +24,9 @@ Format32::operator ParcelStream() const {
     };
 }
 
-///=====================================
-/// Format32 derived class constructors
-///=====================================
+//=====================================
+// Format32 derived class constructors
+//=====================================
 
 #define OVERFLOWS(INTEGER, BITS) static_cast<bool>(INTEGER & ~((1u << BITS) - 1))
 

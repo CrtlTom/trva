@@ -37,20 +37,22 @@ template <class T> class Stream {
     std::optional<T> pop();
 };
 
-///=================
-/// Specialisations
-///=================
+//=================
+// Specialisations
+//=================
 
-/// Acts as a queue of 16bit instruction parcels as defined by the RISC-V spec.
+/// Acts as a stream of 16bit instruction parcels as defined by the RISC-V spec.
 /// Note an instruction may, and usually does, span over multiple parcels.
 using ParcelStream = Stream<uint16_t>;
 
+/// Acts a stream for intermediate representation assembly
 using IrStream = Stream<IrInstruction>;
+/// Acts a stream for intermediate lexical tokens
 using TokenStream = Stream<Token>;
 
-///================
-/// Implementation
-///================
+//================
+// Implementation
+//================
 
 template <class T> void Stream<T>::push(const T &val) { _container.push(val); }
 

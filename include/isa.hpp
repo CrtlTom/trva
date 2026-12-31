@@ -50,9 +50,9 @@ class Isa {
     virtual ~Isa();
 };
 
-///===============
-/// Child classes
-///===============
+//===============
+// Child classes
+//===============
 
 /// Represents the RV32I base ISA.
 class RV32I : public Isa {

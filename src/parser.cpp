@@ -37,9 +37,9 @@ std::optional<IrStream> Parser::parse(TokenStream &tk_stream,
     return ir_stream;
 }
 
-///=================
-/// Private methods
-///=================
+//=================
+// Private methods
+//=================
 
 std::optional<uint32_t> Parser::evaluate_value(TokenStream &tk_stream,
                                                const LabelTable &label_table,

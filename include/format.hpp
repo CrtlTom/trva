@@ -33,9 +33,9 @@ enum class FormatType {
     J,
 };
 
-///===============
-/// Child classes
-///===============
+//===============
+// Child classes
+//===============
 
 /// 32bit long instruction formats
 class Format32 : public Format {
@@ -47,7 +47,7 @@ class Format32 : public Format {
 };
 
 // all of these are identical, but still need to be declared and explicitly override,
-// so we use a macro to avoid repition.
+// so we use a macro to avoid repition. This does confuse doxygen a bit.
 
 #define FORMAT32CHILD(NAME)                                                              \
     class NAME : public Format32 {                                                       \

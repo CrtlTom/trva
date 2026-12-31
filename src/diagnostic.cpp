@@ -7,16 +7,16 @@
 // vtable will only be emitted in this translation unit.
 Debuggable::~Debuggable() = default;
 
-///===========
-/// DebugInfo
-///===========
+//===========
+// DebugInfo
+//===========
 
 size_t DebugInfo::line_number() const { return _line_num; }
 size_t DebugInfo::char_number() const { return _char_num; }
 
-///====================
-/// DiagnosticsHandler
-///====================
+//====================
+// DiagnosticsHandler
+//====================
 
 // These functions are very similar, but require slightly different formatting
 
