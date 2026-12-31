@@ -24,7 +24,7 @@ template <class K, class T> class Table {
   public:
     Table(std::initializer_list<std::pair<K, T>> list) : _container(list) {}
 
-    /// Looks up the value associated with \p key.
+    /// \brief Looks up the value associated with \p key.
     ///
     /// Typical usage:
     /// \code
@@ -40,7 +40,7 @@ template <class K, class T> class Table {
     // has only been standardised in c++26.
     std::optional<const T> lookup(const K &key) const;
 
-    /// Inserts a new \p key mapped to \p value in the table.
+    /// \brief Inserts a new \p key mapped to \p value in the table.
     /// If \p key is already mapped, nothing happens.
     ///
     /// Typical usage:

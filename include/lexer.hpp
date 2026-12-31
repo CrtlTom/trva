@@ -23,7 +23,7 @@ class Lexer {
     static const std::regex label_line_regex;
 
   public:
-    /// Performs lexical analysis on a given \p input stream,
+    /// \brief Performs lexical analysis on a given \p input stream,
     /// by tokenising the input whilst building the label table,
     /// emitting warnings or causing errors as needed.
     ///

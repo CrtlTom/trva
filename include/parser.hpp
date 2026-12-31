@@ -14,7 +14,7 @@
 /// of the assembly.
 class Parser {
   private:
-    /// Subroutine of parse() meant specifically for evaluation of tokens
+    /// \brief Subroutine of parse() meant specifically for evaluation of tokens
     /// representing a numeric value.
     std::optional<uint32_t> evaluate_value(TokenStream &tk_stream,
                                         const LabelTable &label_table,
@@ -29,7 +29,7 @@ class Parser {
                                         DiagnosticsHandler &diagnostics) const;
 
   public:
-    /// Parses all tokens in \p tk_stream to produce an IrStream of the assembly,
+    /// \brief Parses all tokens in \p tk_stream to produce an IrStream of the assembly,
     /// emitting diagnostics as needed.
     ///
     /// \returns a valid IrStream on success, std::nullopt otherwise.

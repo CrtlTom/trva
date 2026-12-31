@@ -28,7 +28,7 @@ class Isa {
     /// \brief Register size in bits
     virtual uint8_t XLEN() const = 0;
 
-    /// Validates an instruction for this ISA and constructs the corresponding
+    /// \brief Validates an instruction for this ISA and constructs the corresponding
     /// instruction format, emiting warnings or causing errors as needed if the
     /// instruction is either invalid of malformed.
     ///

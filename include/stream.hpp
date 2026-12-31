@@ -23,7 +23,7 @@ template <class T> class Stream {
     /// \brief pushes an element to the queue of the stream.
     void push(const T &val);
 
-    /// Reads from the head of the stream and removes the element,
+    /// \brief Reads from the head of the stream and removes the element,
     /// with defined behavior if the stream is empty.
     ///
     /// Typical Usage:

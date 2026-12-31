@@ -59,7 +59,7 @@ class [[gsl::Pointer(std::ostream)]] DiagnosticsHandler {
                        const LogLevel &log_level = LogLevel::Warn)
         : _output_stream{output}, _log_level{log_level} {}
 
-    /// Emits a \p message concerning \p object at log level Warn.
+    /// \brief Emits a \p message concerning \p object at log level Warn.
     ///
     /// Typical usage:
     /// \code
@@ -67,7 +67,7 @@ class [[gsl::Pointer(std::ostream)]] DiagnosticsHandler {
     /// \endcode
     void warn(const Debuggable &object, const std::string &message);
     void warn(const DebugInfo &info, const std::string &message);
-    /// Emits a \p message concerning \p object at log level Error.
+    /// \brief Emits a \p message concerning \p object at log level Error.
     ///
     /// Typical usage:
     /// \code
@@ -75,7 +75,7 @@ class [[gsl::Pointer(std::ostream)]] DiagnosticsHandler {
     /// \endcode
     void error(const Debuggable &object, const std::string &message);
     void error(const DebugInfo &info, const std::string &message);
-    /// Emits a \p message concerning \p object at log level Info.
+    /// \brief Emits a \p message concerning \p object at log level Info.
     ///
     /// Typical usage:
     /// \code
