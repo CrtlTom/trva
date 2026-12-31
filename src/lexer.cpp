@@ -9,11 +9,11 @@
 
 // clang-format off
 const std::regex Lexer::integer_regex{
-    "x[[:digit:]]{1,2})", // only accepts x.. notation for now, simplified the parser.
+    "([+,-]?[[:digit:]]+)|(0[x,b,o][[:digit:],a-f]+)",
     std::regex::extended
 };
 const std::regex Lexer::register_regex{
-    "([+,-]?[[:digit:]]+)|(0[x,b,o][[:digit:],a-f]+)",
+    "x[[:digit:]]{1,2}", // only accepts x.. notation for now, simplified the parser.
     std::regex::extended
 };
 const std::regex Lexer::label_regex{
@@ -32,7 +32,7 @@ Lexer::lex(std::istream &input, DiagnosticsHandler &diagnostics) const {
     LabelTable label_table{};
 
     size_t instr_number{0}; // just used for the labels
-    size_t line_number{0};
+    size_t line_number{1};
 
     std::string buffer{};
 
@@ -61,20 +61,19 @@ Lexer::lex(std::istream &input, DiagnosticsHandler &diagnostics) const {
         // read the mnemonic
 
         std::string lexem{};
-        size_t char_number{0};
+        size_t char_number {0};
 
         if (!(line >> lexem))
             continue; // this is just an empty line
 
-        char_number = static_cast<size_t>(line.gcount());
         tk_stream.push(
             Token{TokenType::Mnemonic, lexem, DebugInfo{line_number, char_number}});
 
         // read the three values
         for (auto i{0}; i < 3; ++i) {
+            char_number = static_cast<size_t>(line.tellg());
             const bool read_failure{!(line >> lexem)};
             TokenType type{};
-            char_number += static_cast<size_t>(line.gcount());
 
             if (read_failure) {
                 diagnostics.error(DebugInfo{line_number, char_number},

@@ -28,9 +28,9 @@ Format32::operator ParcelStream() const {
 /// Format32 derived class constructors
 ///=====================================
 
-#define OVERFLOWS(INTEGER, BITS) static_cast<bool>(INTEGER & ((1 << BITS) - 1))
+#define OVERFLOWS(INTEGER, BITS) static_cast<bool>(INTEGER & ~((1u << BITS) - 1))
 
-// FIXME: more repition than I'd like here
+// FIXME: more repetition than I'd like here
 // very straightforward code though.
 //
 // This is the nasty looking bit manipulations that assemblers require

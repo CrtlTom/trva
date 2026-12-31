@@ -55,7 +55,7 @@ class [[gsl::Pointer(std::ostream)]] DiagnosticsHandler {
     LogLevel _log_level;
 
   public:
-    DiagnosticsHandler(std::ostream &output [[clang::lifetimebound]] = std::cout,
+    DiagnosticsHandler(std::ostream &output [[clang::lifetimebound]] = std::cerr,
                        const LogLevel &log_level = LogLevel::Warn)
         : _output_stream{output}, _log_level{log_level} {}
 
