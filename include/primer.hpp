@@ -17,6 +17,7 @@ class Primer {
     uint16_t _funct12{};
 
   public:
+    Primer() = default;
     Primer(uint8_t opcode, uint8_t funct3 = 0, uint8_t funct7 = 0, uint16_t funct12 = 0)
         : _opcode{opcode}, _funct3{funct3}, _funct7{funct7}, _funct12{funct12} {}
 

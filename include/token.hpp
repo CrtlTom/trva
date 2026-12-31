@@ -21,7 +21,6 @@ class Token : public Debuggable {
     TokenType _type{};
 
   public:
-    Token() = default;
     Token(TokenType type, const std::string &value, DebugInfo dbg_info = DebugInfo{})
         : _value{value}, _info{dbg_info}, _type{type} {}
 
@@ -31,8 +30,6 @@ class Token : public Debuggable {
     const std::string &value() const [[clang::lifetimebound]];
 
     const DebugInfo &info() const [[clang::lifetimebound]] override;
-
-    ~Token() override;
 };
 
 #endif

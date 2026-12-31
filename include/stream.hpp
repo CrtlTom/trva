@@ -15,10 +15,11 @@
 /// than std::queue.
 template <class T> class Stream {
   private:
-    std::queue<T> _container;
+    std::queue<T> _container{};
 
   public:
-    Stream(std::initializer_list<T> l) : _container(l) {}
+    Stream() = default;
+    Stream(std::initializer_list<T> &&l) : _container(l) {}
 
     /// \brief pushes an element to the queue of the stream.
     void push(const T &val);

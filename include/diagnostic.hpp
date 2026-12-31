@@ -30,6 +30,14 @@ class DebugInfo {
 /// object, provides a generic class to be handled by a DiagnosticsHandler object.
 class Debuggable {
   public:
+    // need to respect the rule of five because of the
+    // user-declared virtual destructor.
+    Debuggable() = default;
+    Debuggable(const Debuggable &) = default;
+    Debuggable(Debuggable &&) = default;
+    Debuggable &operator=(const Debuggable &) = default;
+    Debuggable &operator=(Debuggable &&) = default;
+
     /// \returns The DebugInfo associated with this Debuggable object.
     virtual const DebugInfo &info() const [[clang::lifetimebound]] = 0;
 

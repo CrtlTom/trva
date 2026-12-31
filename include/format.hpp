@@ -17,6 +17,14 @@
 /// It is intended to be cast into a ParcelStream.
 class Format {
   public:
+    // need to respect the rule of five because of the
+    // user-declared virtual destructor.
+    Format() = default;
+    Format(const Format &) = default;
+    Format(Format &&) = default;
+    Format &operator=(const Format &) = default;
+    Format &operator=(Format &&) = default;
+
     virtual operator ParcelStream() const = 0;
 
     virtual ~Format();

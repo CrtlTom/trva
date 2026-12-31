@@ -19,10 +19,11 @@ template <class K, class T> class Table {
     /// The original plan was to use an unordered_map for O(1) operations,
     /// however c++17 was apparently designed to blow it's own head off at the mere
     /// sight of a const unordered_map. Maybe the whole language is just a practical joke.
-    std::map<K, T> _container;
+    std::map<K, T> _container{};
 
   public:
-    Table(std::initializer_list<std::pair<K, T>> list) : _container(list) {}
+    Table() = default;
+    Table(std::initializer_list<std::pair<K, T>> &&list) : _container(list) {}
 
     /// \brief Looks up the value associated with \p key.
     ///

@@ -21,6 +21,14 @@ class Format;
 /// extra metadata on the ISA.
 class Isa {
   public:
+    // need to respect the rule of five because of the
+    // user-declared virtual destructor.
+    Isa() = default;
+    Isa(const Isa &) = default;
+    Isa(Isa &&) = default;
+    Isa &operator=(const Isa &) = default;
+    Isa &operator=(Isa &&) = default;
+
     /// \brief Instruction alignement in bits
     virtual uint8_t IALIGN() const = 0;
     /// \brief Instruction size in bits
