@@ -6,25 +6,10 @@
 
 #include <cstdint>
 #include <iostream>
-#include <string>
 
 /// Provides a generic API to store and access basic information
 /// necessary to emit diagnostics.
-class DebugInfo {
-  private:
-    size_t _line_num{};
-    size_t _char_num{};
-
-  public:
-    DebugInfo(size_t line_number = 0, size_t char_number = 0)
-        : _line_num{line_number}, _char_num{char_number} {}
-
-    /// \brief the line number of the input referred to by the DebugInfo object.
-    size_t line_number() const;
-    /// \brief the character number of the input referred to by the DebugInfo object
-    /// starting from the beginning of the line.
-    size_t char_number() const;
-};
+class DebugInfo;
 
 /// Abstract class indicating a derived class can emit or be converted to a DebugInfo
 /// object, provides a generic class to be handled by a DiagnosticsHandler object.
@@ -42,6 +27,24 @@ class Debuggable {
     virtual const DebugInfo &info() const [[clang::lifetimebound]] = 0;
 
     virtual ~Debuggable();
+};
+
+class DebugInfo : public Debuggable {
+  private:
+    size_t _line_num{};
+    size_t _char_num{};
+
+  public:
+    DebugInfo(size_t line_number = 0, size_t char_number = 0)
+        : _line_num{line_number}, _char_num{char_number} {}
+
+    /// \brief the line number of the input referred to by the DebugInfo object.
+    size_t line_number() const;
+    /// \brief the character number of the input referred to by the DebugInfo object
+    /// starting from the beginning of the line.
+    size_t char_number() const;
+
+    const DebugInfo &info() const [[clang::lifetimebound]] override;
 };
 
 enum class LogLevel : uint8_t {
@@ -62,35 +65,106 @@ class [[gsl::Pointer(std::ostream)]] DiagnosticsHandler {
     std::ostream &_output_stream;
     LogLevel _log_level;
 
+    void output_debuginfo(const DebugInfo &info);
+
   public:
     DiagnosticsHandler(std::ostream &output [[clang::lifetimebound]] = std::cerr,
                        const LogLevel &log_level = LogLevel::Warn)
         : _output_stream{output}, _log_level{log_level} {}
 
-    /// \brief Emits a \p message concerning \p object at log level Warn.
+    /// \brief Emits an error with proper formatting.
+    ///
+    /// All \p args are forwarded to the underlying output stream with operator<<().
+    /// Nothing will be emitted if the log_level is lower than LogLevel::Error.
     ///
     /// Typical usage:
     /// \code
-    ///     handler.warn(object, "this is a warning message");
+    ///     diagnostics.error("this is error number ", 13);
     /// \endcode
-    void warn(const Debuggable &object, const std::string &message);
-    void warn(const DebugInfo &info, const std::string &message);
-    /// \brief Emits a \p message concerning \p object at log level Error.
+    template <class... Args> void error(Args &...args);
+    /// \brief Same as error, but first emits debug information on \p object.
     ///
     /// Typical usage:
     /// \code
-    ///     handler.warn(object, "this is an error message");
+    ///     diagnostics.error(obj, "unexpected error on ", obj.value());
     /// \endcode
-    void error(const Debuggable &object, const std::string &message);
-    void error(const DebugInfo &info, const std::string &message);
-    /// \brief Emits a \p message concerning \p object at log level Info.
-    ///
-    /// Typical usage:
-    /// \code
-    ///     handler.warn(object, "this is an info message");
-    /// \endcode
-    void info(const Debuggable &object, const std::string &message);
-    void info(const DebugInfo &info, const std::string &message);
+    template <class... Args>
+    void error_debuggable(const Debuggable &object, Args &...args);
+
+    /// \brief same as error.
+    template <class... Args> void warn(Args &...args);
+    /// \brief same as error_debuggable.
+    template <class... Args>
+    void warn_debuggable(const Debuggable &object, Args &...args);
+
+    /// \brief same as error.
+    template <class... Args> void info(Args &...args);
+    /// \brief same as error_debuggable.
+    template <class... Args>
+    void info_debuggable(const Debuggable &object, Args &...args);
 };
+
+//================
+// Implementation
+//================
+
+// These functions are very similar, but require slightly different formatting
+
+template <class... Args> void DiagnosticsHandler::warn(Args &...args) {
+    if (_log_level < LogLevel::Warn)
+        return;
+
+    _output_stream << "\x1b[0;1m";
+    _output_stream << "\x1b[35m" << "warning: " << "\x1b[0;1m";
+    (_output_stream << ... << args) << std::endl;
+    _output_stream << "\x1b[0m";
+}
+
+template <class... Args>
+void DiagnosticsHandler::warn_debuggable(const Debuggable &object, Args &...args) {
+    if (_log_level < LogLevel::Warn)
+        return;
+
+    output_debuginfo(object.info());
+    warn(args...);
+}
+
+template <class... Args> void DiagnosticsHandler::error(Args &...args) {
+    if (_log_level < LogLevel::Error)
+        return;
+
+    _output_stream << "\x1b[0;1m";
+    _output_stream << "\x1b[31m" << "error: " << "\x1b[0;1m";
+    (_output_stream << ... << args) << std::endl;
+    _output_stream << "\x1b[0m";
+}
+
+template <class... Args>
+void DiagnosticsHandler::error_debuggable(const Debuggable &object, Args &...args) {
+    if (_log_level < LogLevel::Error)
+        return;
+
+    output_debuginfo(object.info());
+    error(args...);
+}
+
+template <class... Args> void DiagnosticsHandler::info(Args &...args) {
+    if (_log_level < LogLevel::Info)
+        return;
+
+    _output_stream << "\x1b[0;1m";
+    _output_stream << "\x1b[36m" << "info: " << "\x1b[0;1m";
+    (_output_stream << ... << args) << std::endl;
+    _output_stream << "\x1b[0m";
+}
+
+template <class... Args>
+void DiagnosticsHandler::info_debuggable(const Debuggable &object, Args &...args) {
+    if (_log_level < LogLevel::Info)
+        return;
+
+    output_debuginfo(object.info());
+    info(args...);
+}
 
 #endif

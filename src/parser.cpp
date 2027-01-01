@@ -13,7 +13,8 @@ std::optional<IrStream> Parser::parse(TokenStream &tk_stream,
 
     while (const auto tk{tk_stream.pop()}) {
         if (tk->type() != TokenType::Mnemonic) {
-            diagnostics.error(*tk, "expected mnemonic");
+            diagnostics.error_debuggable(*tk, "expected mnemonic, got \"", tk->value(),
+                                         "\"");
             return std::nullopt;
         }
 
@@ -47,7 +48,7 @@ std::optional<uint32_t> Parser::evaluate_value(TokenStream &tk_stream,
     const auto tk{tk_stream.pop()};
 
     if (!tk) {
-        diagnostics.error(*tk, "expected value token");
+        diagnostics.error_debuggable(*tk, "expected value token");
         return std::nullopt;
     }
 
@@ -60,7 +61,8 @@ std::optional<uint32_t> Parser::evaluate_value(TokenStream &tk_stream,
         return evaluate_integer(*tk, diagnostics);
     case TokenType::Mnemonic:
     default:
-        diagnostics.error(*tk, "invalid or unknown token type");
+        diagnostics.error_debuggable(*tk, "invalid or unknown token type for \"",
+                                     tk->value(), "\"");
         return std::nullopt;
     }
 }
@@ -70,7 +72,7 @@ std::optional<uint32_t> Parser::evaluate_integer(const Token &tk,
     try {
         return std::stoul(tk.value(), nullptr, 0);
     } catch (...) {
-        diagnostics.error(tk, "malformed integer token");
+        diagnostics.error_debuggable(tk, "malformed integer token \"", tk.value(), "\"");
         return std::nullopt;
     }
 }
@@ -80,7 +82,7 @@ std::optional<uint32_t> Parser::evaluate_register(const Token &tk,
     const auto value{tk.value()};
 
     if (value.front() != 'x' or value.length() < 2) {
-        diagnostics.error(tk, "malformed register token");
+        diagnostics.error_debuggable(tk, "malformed register token \"", value, "\"");
         return std::nullopt;
     }
 
@@ -92,7 +94,7 @@ std::optional<uint32_t> Parser::evaluate_register(const Token &tk,
         // make a single one.
         return std::stoul(static_cast<std::string>(reg_number), nullptr, 0);
     } catch (...) {
-        diagnostics.error(tk, "malformed integer token");
+        diagnostics.error_debuggable(tk, "malformed register token \"", value, "\"");
         return std::nullopt;
     }
 }
@@ -104,7 +106,7 @@ std::optional<uint32_t> Parser::evaluate_label(const Token &tk,
     const auto position{label_table.lookup(label)};
 
     if (!position) {
-        diagnostics.error(tk, "unknown label");
+        diagnostics.error_debuggable(tk, "unknown label \"", label, "\"");
         return std::nullopt;
     }
 

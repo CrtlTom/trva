@@ -35,7 +35,7 @@ std::unique_ptr<Encoding> RV32I::entry_to_encoding(const EncodingFormat &type,
     case EncodingFormat::J:
         return std::make_unique<Jtype>(instr, primer, diagnostics);
     default:
-        diagnostics.error(instr, "ISA: mangled mnemonic table, unsupported instruction type");
+        diagnostics.error_debuggable(instr, "ISA: mangled mnemonic table, unsupported instruction type");
         return nullptr;
     }
 }

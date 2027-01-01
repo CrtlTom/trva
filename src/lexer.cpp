@@ -33,7 +33,8 @@ Lexer::lex(std::istream &input, DiagnosticsHandler &diagnostics) const {
 
             // add the label to the table
             if (!label_table.insert(label, instr_number)) {
-                diagnostics.error(DebugInfo{line_number}, "duplicate label");
+                diagnostics.error_debuggable(DebugInfo{line_number}, "duplicate label \"",
+                                             label, "\"");
                 return std::nullopt;
             }
 
@@ -59,7 +60,7 @@ Lexer::lex(std::istream &input, DiagnosticsHandler &diagnostics) const {
             TokenType type{};
 
             if (read_failure) {
-                diagnostics.error(DebugInfo{line_number, char_number},
+                diagnostics.error_debuggable(DebugInfo{line_number, char_number},
                                   "failed to read next token");
                 return std::nullopt;
             }
@@ -71,7 +72,8 @@ Lexer::lex(std::istream &input, DiagnosticsHandler &diagnostics) const {
             else if (std::regex_match(lexem, label_regex))
                 type = TokenType::Label;
             else {
-                diagnostics.error(DebugInfo{line_number, char_number}, "mangled token");
+                diagnostics.error_debuggable(DebugInfo{line_number, char_number},
+                                             "mangled token \"", lexem, "\"");
                 return std::nullopt;
             }
 
