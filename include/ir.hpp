@@ -29,9 +29,13 @@ class IrInstruction : public Debuggable {
                   DebugInfo dbg_info = DebugInfo{})
         : _r1{r1}, _r2{r2}, _r3{r3}, _mnemonic{mnemonic}, _info{dbg_info} {}
 
+    /// \brief First register argument.
     uint32_t r1() const;
+    /// \brief Second register argument.
     uint32_t r2() const;
+    /// \brief Third register argument.
     uint32_t r3() const;
+    /// \brief Name identifying the instruction
     const std::string &mnemonic() const [[clang::lifetimebound]];
 
     const DebugInfo &info() const [[clang::lifetimebound]] override;
