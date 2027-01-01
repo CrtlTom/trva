@@ -7,24 +7,7 @@
 #include <sstream>
 #include <string>
 
-// clang-format off
-const std::regex Lexer::integer_regex{
-    "([+,-]?[[:digit:]]+)|(0[x,b,o][[:digit:],a-f]+)",
-    std::regex::extended
-};
-const std::regex Lexer::register_regex{
-    "x[[:digit:]]{1,2}", // only accepts x.. notation for now, simplified the parser.
-    std::regex::extended
-};
-const std::regex Lexer::label_regex{
-    "[[:alnum:]]+",
-    std::regex::extended
-};
-const std::regex Lexer::label_line_regex{
-    "[[:alnum:]]+[[:space:]]*:[[:space:]]*",
-    std::regex::extended
-};
-// clang-format on
+#include "lexer_regexes.inc"
 
 std::optional<std::pair<TokenStream, LabelTable>>
 Lexer::lex(std::istream &input, DiagnosticsHandler &diagnostics) const {
