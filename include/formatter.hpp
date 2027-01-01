@@ -17,7 +17,7 @@ class [[gsl::Pointer(std::ostream)]] Formatter {
     std::ostream &_output_stream;
 
   public:
-    Formatter(std::ostream &output [[clang::lifetimebound]])
+    Formatter(std::ostream &output [[clang::lifetimebound]] = std::cout)
         : _output_stream{output} {}
 
     /// \brief Pushes a single parcel to the output.

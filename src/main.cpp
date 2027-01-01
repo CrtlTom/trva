@@ -1,38 +1,22 @@
 /// \file
-/// basic test harness for now
+/// Orchestrates the assembly pipeline.
 
-#include "diagnostic.hpp"
-#include "isa.hpp"
-#include "lexer.hpp"
-#include "output_format.hpp"
-#include "parser.hpp"
+#include "config.hpp"
 #include "stream.hpp"
 
-#include <fstream>
+int main(int argc, char *argv[]) {
+    Config config{argc, argv};
+    DiagnosticsHandler &diagnostics{config.diagnostics()};
 
-#define TEST_FILE "test/general.s"
+    std::istream &input{config.input()};
 
-int main() {
-    DiagnosticsHandler diagnostics{};
-    std::ifstream input{TEST_FILE};
-
-    if (!input.is_open()) {
-        diagnostics.error("FATAL: unable to open file: " TEST_FILE);
-        return 1;
-    }
-
-    const Lexer lexer{};
-    const Parser parser{};
-    const RV32I isa{};
-    const IntelHex formatter{};
-
-    auto analysis{lexer.lex(input, diagnostics)};
+    auto analysis{config.lexer().lex(input, diagnostics)};
     if (!analysis) {
         diagnostics.error("FATAL: failed lexical analysis");
         return 1;
     }
 
-    auto ir{parser.parse(analysis->first, analysis->second, diagnostics)};
+    auto ir{config.parser().parse(analysis->first, analysis->second, diagnostics)};
     if (!ir) {
         diagnostics.error("FATAL: failed parsing");
         return 1;
@@ -40,17 +24,17 @@ int main() {
 
     ParcelStream parcels{};
     while (const auto instr{ir->pop()}) {
-        const auto encoding{isa.validate_instruction(*instr, diagnostics)};
+        const auto encoding{config.isa().validate_instruction(*instr, diagnostics)};
 
         if (!encoding) {
-            diagnostics.error("FATAL: failed ");
+            diagnostics.error("FATAL: failed instruction validation");
             return 1;
         }
 
         parcels += *encoding;
     }
 
-    formatter.format_stream(parcels);
+    config.formatter().format_stream(parcels);
 
     return 0;
 }
