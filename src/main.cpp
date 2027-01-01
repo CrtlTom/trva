@@ -4,9 +4,9 @@
 #include "diagnostic.hpp"
 #include "isa.hpp"
 #include "lexer.hpp"
+#include "output_format.hpp"
 #include "parser.hpp"
 #include "stream.hpp"
-#include "output_format.hpp"
 
 #include <fstream>
 
@@ -24,7 +24,7 @@ int main() {
     const Lexer lexer{};
     const Parser parser{};
     const RV32I isa{};
-    const Hexadecimal formatter{};
+    const IntelHex formatter{};
 
     auto analysis{lexer.lex(input, diagnostics)};
     if (!analysis) {
@@ -38,17 +38,19 @@ int main() {
         return 1;
     }
 
+    ParcelStream parcels{};
     while (const auto instr{ir->pop()}) {
-       const auto encoding{isa.validate_instruction(*instr, diagnostics)};
+        const auto encoding{isa.validate_instruction(*instr, diagnostics)};
 
         if (!encoding) {
             diagnostics.error("FATAL: failed ");
             return 1;
         }
 
-        ParcelStream parcels{*encoding};
-        formatter.format_stream(parcels);
+        parcels += *encoding;
     }
+
+    formatter.format_stream(parcels);
 
     return 0;
 }
