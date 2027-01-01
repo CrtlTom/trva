@@ -1,5 +1,5 @@
 /// \file
-/// This file contains the Format virtual class, the FormatType enum,
+/// This file contains the Encoding virtual class, the EncodingFormat enum,
 /// and child classes corresponding to different instruction formats.
 
 #ifndef FORMAT_HPP
@@ -15,24 +15,24 @@
 /// Responsible for encoding an abstract instruction
 /// into it's binary representation, emitting warnings or errors as needed.
 /// It is intended to be cast into a ParcelStream.
-class Format {
+class Encoding {
   public:
     // need to respect the rule of five because of the
     // user-declared virtual destructor.
-    Format() = default;
-    Format(const Format &) = default;
-    Format(Format &&) = default;
-    Format &operator=(const Format &) = default;
-    Format &operator=(Format &&) = default;
+    Encoding() = default;
+    Encoding(const Encoding &) = default;
+    Encoding(Encoding &&) = default;
+    Encoding &operator=(const Encoding &) = default;
+    Encoding &operator=(Encoding &&) = default;
 
     virtual operator ParcelStream() const = 0;
 
-    virtual ~Format();
+    virtual ~Encoding();
 };
 
 /// Used by the Isas to identify the format associated with an instruction
 /// or it's mnemonic.
-enum class FormatType {
+enum class EncodingFormat {
     R,
     I,
     S,
@@ -46,7 +46,7 @@ enum class FormatType {
 //===============
 
 /// 32bit long instruction formats
-class Format32 : public Format {
+class Format32 : public Encoding {
   protected:
     uint32_t _encoding{};
 

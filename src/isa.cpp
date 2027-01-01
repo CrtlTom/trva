@@ -17,22 +17,22 @@ uint8_t RV32I::IALIGN() const { return 32; }
 uint8_t RV32I::ILEN() const { return 32; }
 uint8_t RV32I::XLEN() const { return 32; }
 
-std::unique_ptr<Format> RV32I::entry_to_format(const FormatType &type,
+std::unique_ptr<Encoding> RV32I::entry_to_encoding(const EncodingFormat &type,
                                                const Primer &primer,
                                                const IrInstruction &instr,
                                                DiagnosticsHandler &diagnostics) const {
     switch (type) {
-    case FormatType::R:
+    case EncodingFormat::R:
         return std::make_unique<Rtype>(instr, primer, diagnostics);
-    case FormatType::I:
+    case EncodingFormat::I:
         return std::make_unique<Itype>(instr, primer, diagnostics);
-    case FormatType::S:
+    case EncodingFormat::S:
         return std::make_unique<Stype>(instr, primer, diagnostics);
-    case FormatType::B:
+    case EncodingFormat::B:
         return std::make_unique<Btype>(instr, primer, diagnostics);
-    case FormatType::U:
+    case EncodingFormat::U:
         return std::make_unique<Utype>(instr, primer, diagnostics);
-    case FormatType::J:
+    case EncodingFormat::J:
         return std::make_unique<Jtype>(instr, primer, diagnostics);
     default:
         diagnostics.error(instr, "ISA: mangled mnemonic table, unsupported instruction type");
@@ -40,18 +40,18 @@ std::unique_ptr<Format> RV32I::entry_to_format(const FormatType &type,
     }
 }
 
-std::unique_ptr<Format>
+std::unique_ptr<Encoding>
 RV32I::validate_instruction(const IrInstruction &instr,
                             DiagnosticsHandler &diagnostics) const {
     const auto val{_mnemonic_table.lookup(instr.mnemonic())};
-    return val ? entry_to_format(val->first, val->second, instr, diagnostics) : nullptr;
+    return val ? entry_to_encoding(val->first, val->second, instr, diagnostics) : nullptr;
 }
 
 //=======
 // RV32M
 //=======
 
-std::unique_ptr<Format>
+std::unique_ptr<Encoding>
 RV32M::validate_instruction(const IrInstruction &instr,
                             DiagnosticsHandler &diagnostics) const {
     // check if this instruction belongs to the parent
@@ -61,5 +61,5 @@ RV32M::validate_instruction(const IrInstruction &instr,
 
     // otherwise check in our own table
     const auto val{_mnemonic_table.lookup(instr.mnemonic())};
-    return val ? entry_to_format(val->first, val->second, instr, diagnostics) : nullptr;
+    return val ? entry_to_encoding(val->first, val->second, instr, diagnostics) : nullptr;
 }

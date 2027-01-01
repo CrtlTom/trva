@@ -1,11 +1,11 @@
 /// \file
-/// This file contains the implementation of the Format child classes.
+/// This file contains the implementation of the Encoding child classes.
 
-#include "format.hpp"
+#include "encoding.hpp"
 
 // The destructor is defined here so that the abstract class's
 // vtable will only be emitted in this translation unit.
-Format::~Format() = default;
+Encoding::~Encoding() = default;
 Rtype::~Rtype() = default;
 Itype::~Itype() = default;
 Stype::~Stype() = default;

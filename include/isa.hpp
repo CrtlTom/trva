@@ -6,14 +6,14 @@
 #define ISA_HPP
 
 #include "diagnostic.hpp"
-#include "format.hpp"
+#include "encoding.hpp"
 #include "ir.hpp"
 #include "table.hpp"
 
 #include <cstdint>
 #include <memory>
 
-class Format;
+class Encoding;
 
 /// Aggregates features and attributes of a RISC-V ISA.
 /// This class is tasked with identifying instructions, their ISA-specific
@@ -37,21 +37,21 @@ class Isa {
     virtual uint8_t XLEN() const = 0;
 
     /// \brief Validates an instruction for this ISA and constructs the corresponding
-    /// instruction format, emiting warnings or causing errors as needed if the
+    /// instruction encoding, emiting warnings or causing errors as needed if the
     /// instruction is either invalid of malformed.
     ///
     /// Typical usage:
     /// \code
-    ///     auto format{isa.validate_instruction(instr)};
-    ///     if (format)
+    ///     auto encoding{isa.validate_instruction(instr)};
+    ///     if (encoding)
     ///         // normal logic
     ///     else
     ///         // the instruction is invalid
     /// \endcode
     ///
-    /// \returns a pointer to an instance of the polymorphic Format class encoding the
+    /// \returns a pointer to an instance of the polymorphic Encoding class encoding the
     /// instruction if it is valid, a nullptr otherwise.
-    virtual std::unique_ptr<Format>
+    virtual std::unique_ptr<Encoding>
     validate_instruction(const IrInstruction &instr,
                          DiagnosticsHandler &diagnostics) const = 0;
 
@@ -68,7 +68,7 @@ class RV32I : public Isa {
     static const MnemonicTable _mnemonic_table;
 
   protected:
-    std::unique_ptr<Format> entry_to_format(const FormatType &type, const Primer &primer,
+    std::unique_ptr<Encoding> entry_to_encoding(const EncodingFormat &type, const Primer &primer,
                                             const IrInstruction &instr,
                                             DiagnosticsHandler &diagnostics) const;
 
@@ -77,7 +77,7 @@ class RV32I : public Isa {
     uint8_t ILEN() const override;
     uint8_t XLEN() const override;
 
-    std::unique_ptr<Format>
+    std::unique_ptr<Encoding>
     validate_instruction(const IrInstruction &instr,
                          DiagnosticsHandler &diagnostics) const override;
 };
@@ -88,7 +88,7 @@ class RV32M : public RV32I {
     static const MnemonicTable _mnemonic_table;
 
   public:
-    std::unique_ptr<Format>
+    std::unique_ptr<Encoding>
     validate_instruction(const IrInstruction &instr,
                          DiagnosticsHandler &diagnostics) const override;
 };

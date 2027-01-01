@@ -5,7 +5,7 @@
 #include "isa.hpp"
 
 #define ENTRY(MNEMONIC, TYPE, ...)                                                       \
-    {MNEMONIC, std::make_pair(FormatType::TYPE, Primer{__VA_ARGS__})}
+    {MNEMONIC, std::make_pair(EncodingFormat::TYPE, Primer{__VA_ARGS__})}
 
 const MnemonicTable RV32I::_mnemonic_table{
     // clang-format off

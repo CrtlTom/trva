@@ -4,7 +4,7 @@
 #ifndef TABLE_HPP
 #define TABLE_HPP
 
-#include "format.hpp"
+#include "encoding.hpp"
 #include "primer.hpp"
 
 #include <map>
@@ -65,7 +65,7 @@ template <class K, class T> class Table {
 using LabelTable = Table<const std::string, const size_t>;
 
 /// Maps a mnemonic to the format type and requisite primer to be identified by the ISA.
-using MnemonicTable = Table<const std::string, const std::pair<FormatType, Primer>>;
+using MnemonicTable = Table<const std::string, const std::pair<EncodingFormat, Primer>>;
 
 //================
 // Implementation
