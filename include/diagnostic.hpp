@@ -63,7 +63,7 @@ enum class LogLevel : uint8_t {
 class [[gsl::Pointer(std::ostream)]] DiagnosticsHandler {
   private:
     std::ostream &_output_stream;
-    LogLevel _log_level;
+    LogLevel _log_level{};
 
     void output_debuginfo(const DebugInfo &info);
 
