@@ -36,6 +36,8 @@ template <class T> class Stream {
     ///
     /// \returns the element at the head of the stream
     std::optional<T> pop();
+
+    Stream &operator+=(Stream &&other);
 };
 
 //=================
@@ -64,6 +66,12 @@ template <class T> std::optional<T> Stream<T>::pop() {
     const auto val{_container.front()};
     _container.pop();
     return std::make_optional(val);
+}
+
+template <class T> Stream<T> &Stream<T>::operator+=(Stream &&other) {
+    while (const auto val{other.pop()})
+        push(*val);
+    return *this;
 }
 
 #endif
