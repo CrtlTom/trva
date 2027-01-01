@@ -23,7 +23,7 @@ template <class K, class T> class Table {
 
   public:
     Table() = default;
-    Table(std::initializer_list<std::pair<K, T>> &&list) : _container(list) {}
+    Table(std::initializer_list<std::pair<K, T>> &&list) : _container{list} {}
 
     /// \brief Looks up the value associated with \p key.
     ///

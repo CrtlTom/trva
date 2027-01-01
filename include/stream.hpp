@@ -19,7 +19,7 @@ template <class T> class Stream {
 
   public:
     Stream() = default;
-    Stream(std::initializer_list<T> &&l) : _container(l) {}
+    Stream(std::initializer_list<T> &&list) : _container{list} {}
 
     /// \brief pushes an element to the queue of the stream.
     void push(const T &val);
